@@ -1,4 +1,3 @@
-// Dados prontos — não precisa mudar.
 const cursos = [
   { nome: "HTML", area: "Estrutura" },
   { nome: "CSS", area: "Estilo" },
