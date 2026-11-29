@@ -8,10 +8,28 @@ const cursos = [
 const lista = document.querySelector("#lista");
 const busca = document.querySelector("#busca");
 
-// TODO 1: escreva a função render(filtro) que preenche a #lista com um <li>
-//         para cada curso cujo NOME contenha o filtro (use filter + map).
-//         Se nenhum curso passar, mostre um <li> com "Nada encontrado".
-//
-// TODO 2: chame render() ao carregar a página e a cada evento "input" na busca.
+function render(texto = "") {
 
-// escreva seu código aqui
+    lista.innerHTML = ""
+
+    const filtrados = cursos.filter(curso => curso.nome.toLowerCase().includes(texto.toLowerCase()));
+    if (filtrados.length === 0) {
+        const filtroVazio = document.createElement("li")
+        filtroVazio.textContent = "Nada encontrado."
+        lista.appendChild(filtroVazio)
+    } else {
+        const correspondente = filtrados.map((curso) => {
+            const li = document.createElement("li")
+            li.textContent = curso.nome;
+            return li
+        })
+        lista.append(...correspondente);
+    }
+
+}
+
+render()
+
+busca.addEventListener("input", () => {
+    render(busca.value);
+});
